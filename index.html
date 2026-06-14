@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SneakerHead Shop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-logo">SNEAKER<span>HEAD</span></div>
+    
+    <ul class="nav-links">
+      <li><a href="#" class="nav-item active" data-category="all" data-type="all">Home</a></li>
+      
+      <li class="dropdown">
+        <a href="#" class="nav-item">Men <i class="arrow">▼</i></a>
+        <ul class="dropdown-menu">
+          <li><a href="#" class="sub-item" data-category="men" data-type="all">All Men</a></li>
+          <li><a href="#" class="sub-item" data-category="men" data-type="sport">Sport</a></li>
+          <li><a href="#" class="sub-item" data-category="men" data-type="lifestyle">Lifestyle</a></li>
+          <li><a href="#" class="sub-item" data-category="men" data-type="retro">Retro</a></li>
+          <li><a href="#" class="sub-item" data-category="men" data-type="limited">Limited Edition</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#" class="nav-item">Women <i class="arrow">▼</i></a>
+        <ul class="dropdown-menu">
+          <li><a href="#" class="sub-item" data-category="women" data-type="all">All Women</a></li>
+          <li><a href="#" class="sub-item" data-category="women" data-type="sport">Sport</a></li>
+          <li><a href="#" class="sub-item" data-category="women" data-type="lifestyle">Lifestyle</a></li>
+          <li><a href="#" class="sub-item" data-category="women" data-type="retro">Retro</a></li>
+          <li><a href="#" class="sub-item" data-category="women" data-type="limited">Limited Edition</a></li>
+        </ul>
+      </li>
+
+      <li class="dropdown">
+        <a href="#" class="nav-item">Children <i class="arrow">▼</i></a>
+        <ul class="dropdown-menu">
+          <li><a href="#" class="sub-item" data-category="children" data-type="all">All Children</a></li>
+          <li><a href="#" class="sub-item" data-category="children" data-type="sport">Sport</a></li>
+          <li><a href="#" class="sub-item" data-category="children" data-type="lifestyle">Lifestyle</a></li>
+          <li><a href="#" class="sub-item" data-category="children" data-type="retro">Retro</a></li>
+          <li><a href="#" class="sub-item" data-category="children" data-type="limited">Limited Edition</a></li>
+        </ul>
+      </li>
+    </ul>
+
+    <div class="cart-icon-container" id="cart-icon-trigger">
+      <span class="cart-icon">🛒</span>
+      <span class="cart-count" id="cart-count">0</span>
+    </div>
+  </nav>
+
+  <section class="hero-slider">
+    <div class="slider-container" id="slider-container">
+      <div class="slide active">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqMjXXft5o5iANrAyefg2K52ZJ3iahZriPihTPGQZ4UO10RtnAdYwRgx7EAqE&s" alt="Slide 1">
+        <div class="slide-content">
+          <h2>NEW ARRIVALS</h2>
+          <p>Zbuloni modelet më të reja të kësaj jave me dizajnet më unike në treg.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsgtce9mbBwyLatLbK-17zwcwYy-sWY-ogZOjojZFy-N6wiwHnYovXKGkrctA&s" alt="Slide 2">
+        <div class="slide-content">
+          <h2>LIMITED EDITION</h2>
+          <p>Ekskluzive dhe të limituara. Siguroni palën tuaj para se të shiten të gjitha.</p>
+        </div>
+      </div>
+      <div class="slide">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQeZoUitL7SZ45WVEoavs62VUIu1J3lJdP3J-R2iaLbdDW0-0TTWbBMS8Jx1Mo&s" alt="Slide 3">
+        <div class="slide-content">
+          <h2>RETRO VIBES</h2>
+          <p>Kthehuni në kohë me klasiket e pavdekshme nga Nike, Adidas dhe Puma.</p>
+        </div>
+      </div>
+    </div>
+    <button class="slider-btn prev" id="slider-prev">&#10094;</button>
+    <button class="slider-btn next" id="slider-next">&#10095;</button>
+  </section>
+
+  <div class="brand-filters">
+    <button class="brand-btn active" data-brand="all">All Brands</button>
+    <button class="brand-btn" data-brand="nike">Nike</button>
+    <button class="brand-btn" data-brand="adidas">Adidas</button>
+    <button class="brand-btn" data-brand="puma">Puma</button>
+  </div>
+
+  <main class="products-grid" id="products-container">
+  </main>
+
+  <div class="modal" id="product-modal">
+    <div class="modal-content">
+      <span class="close-modal" id="close-product-modal">&times;</span>
+      <div class="modal-body">
+        <div class="modal-image">
+          <img id="modal-img" src="" alt="Sneaker Image">
+        </div>
+        <div class="modal-info">
+          <h2 id="modal-title">Emri i Patikës</h2>
+          <p id="modal-brand" class="product-brand"></p>
+          <p id="modal-price" class="product-price"></p>
+          
+          <div class="size-section">
+            <h3>Select Size:</h3>
+            <div class="size-options" id="sizes-container"></div>
+          </div>
+          
+          <button class="buy-btn" id="add-to-cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="cart-modal">
+    <div class="cart-modal-content">
+      <span class="close-modal" id="close-cart-modal">&times;</span>
+      <h2>Shopping Cart</h2>
+      <div class="cart-items-list" id="cart-items-container"></div>
+      <div class="cart-summary">
+        <h3>Total: <span id="cart-total-price">$0</span></h3>
+        <button class="checkout-btn" id="open-checkout-btn">Proceed to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="checkout-modal">
+    <div class="modal-content">
+      <span class="close-modal" id="close-checkout-modal">&times;</span>
+      <h2>Complete Your Order</h2>
+      <p style="margin-bottom: 15px; font-size: 14px; color: #45f3ff;">Plotësoni të dhënat tuaja për të dërguar porosinë.</p>
+      
+      <form action="https://formspree.io/f/xpqeoejr" method="POST" id="checkout-form">
+        <div class="form-group">
+          <label>Emri & Mbiemri:</label>
+          <input type="text" name="Emri_Mbiemri" required placeholder="Emri & Mbiemri">
+        </div>
+        
+        <div class="form-group">
+          <label>Email Adresa:</label>
+          <input type="email" name="Email" required placeholder="klienti@gmail.com">
+        </div>
+        
+        <div class="form-group">
+          <label>Adresa e Dorëzimit:</label>
+          <input type="text" name="Adresa" required placeholder="Prishtinë, Rruga Nëna Terezë Nr.12">
+        </div>
+
+        <div class="form-group">
+          <label>Numri i Telefonit:</label>
+          <input type="tel" name="Telefoni" required placeholder="+383 4X XXX XXX">
+        </div>
+
+        <input type="hidden" name="Produktet_e_Porositura" id="hidden-cart-data">
+        <input type="hidden" name="Totali_i_Pageses" id="hidden-total-data">
+
+        <button type="submit" class="buy-btn" style="margin-top: 20px;">Dërgo Porosinë 🚀</button>
+      </form>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <div class="footer-grid">
+      <div class="footer-box">
+        <div class="nav-logo">SNEAKER<span>HEAD</span></div>
+        <p>Destinacioni juaj kryesor për patikat më ekskluzive dhe trendet më të fundit të modës urbane.</p>
+      </div>
+      <div class="footer-box">
+        <h3>Kategoritë</h3>
+        <ul>
+          <li><a href="#" class="footer-link" data-cat="men">Meshkuj</a></li>
+          <li><a href="#" class="footer-link" data-cat="women">Femra</a></li>
+          <li><a href="#" class="footer-link" data-cat="children">Fëmijë</a></li>
+        </ul>
+      </div>
+      <div class="footer-box">
+        <h3>Na Kontaktoni</h3>
+        <p>📍 Prishtinë, Kosovë</p>
+        <p>📞 +383 49 123 456</p>
+        <p>✉️ support@sneakerhead.com</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 SneakerHead Shop. Të gjitha të drejtat e rezervuara.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
